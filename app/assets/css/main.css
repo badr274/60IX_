@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #fe5d41;
+  --color-primary-light: #fdebe8;
+  --color-secondary: #1c1a30;
+  --color-accent: #f2f0fb;
+  --color-accent-dark: #f2f0fb;
+  --color-success: #2ad352;
+  --color-active: #44bc6c;
+  --color-active-light: #e5fff1;
+  --color-danger: #fb0000;
+  --color-danger-light: #ffcaca;
+  --color-gray: #64646a;
+}
+
+body {
+  @apply text-secondary;
+}
