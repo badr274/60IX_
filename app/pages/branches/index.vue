@@ -1,14 +1,35 @@
 <script setup lang="ts">
-import BackHeader from "~/components/BackHeader.vue";
 import BranchComponent from "~/components/BranchComponent.vue";
+import BranchLocationModal from "~/components/modals/BranchLocationModal.vue";
 import { branches } from "~/data";
+import type { Branch } from "~/interfaces";
+
+const showLocation = ref(false);
+const selectedBranch = ref(undefined as undefined | Branch);
 </script>
 <template>
   <div class="container px-5 mx-auto sm:px-2 my-10 max-w-5xl">
     <h2 class="text-xl sm:text-2xl md:text-3xl mb-7 font-medium">
       All Branches
     </h2>
-    <n-collapse><BranchComponent :branches="branches" /></n-collapse>
+    <n-collapse
+      ><BranchComponent
+        v-for="(branch, idx) in branches"
+        :key="idx"
+        :name="String(idx + 1)"
+        :branch="branch"
+        @show-location="
+          (b) => {
+            selectedBranch = b;
+            showLocation = true;
+          }
+        "
+    /></n-collapse>
+    <BranchLocationModal
+      v-model:show="showLocation"
+      :branch="selectedBranch"
+      @cancel="showLocation = false"
+    />
   </div>
 </template>
 

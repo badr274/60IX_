@@ -3,12 +3,13 @@
   "compilerOptions": {
     "strict": true,
     "forceConsistentCasingInFileNames": true,
+    "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
       "~/*": ["./*"]
     },
-    "types": ["node"]
+    "types": ["node", "google.maps", "./types/global.d.ts"]
   },
   "files": [],
   "references": [

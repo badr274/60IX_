@@ -5,9 +5,14 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   devtools: { enabled: true },
   css: ["~/assets/css/main.css"],
-  modules: ["@nuxtjs/tailwindcss", "nuxtjs-naive-ui", "@nuxt/image"],
+  modules: [
+    "@nuxtjs/tailwindcss",
+    "nuxtjs-naive-ui",
+    "@nuxt/image",
+    "@vueuse/nuxt",
+  ],
   build: {
-    transpile: ["vueuc"],
+    transpile: ["vueuc", "@fawmi/vue-google-maps"],
   },
   vite: {
     plugins: [
@@ -27,5 +32,8 @@ export default defineNuxtConfig({
     public: {
       googleMapsApiKey: process.env.NUXT_PUBLIC_GOOGLE_MAPS_API_KEY || "",
     },
+  },
+  imports: {
+    dirs: ["types"],
   },
 });

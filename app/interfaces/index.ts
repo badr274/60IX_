@@ -1,4 +1,4 @@
-export interface IClaimData {
+export interface Claim {
   id: number;
   location: string;
   status: "used" | "new" | "canceled";
@@ -24,7 +24,7 @@ interface BranchDetails {
   contact: string;
 }
 
-export interface IBranch {
+export interface Branch {
   id: number;
   name: string;
   region: string;

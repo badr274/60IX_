@@ -1,29 +1,21 @@
 <script setup lang="ts">
-import type { IBranch } from "~/interfaces";
+import type { Branch } from "~/interfaces";
 import BranchIcon from "./icons/BranchIcon.vue";
 import ClockIcon from "./icons/ClockIcon.vue";
 import LocationIcon from "./icons/LocationIcon.vue";
 import CallIcon from "./icons/CallIcon.vue";
-const router = useRouter();
 defineProps<{
-  branches: IBranch[];
+  branch: Branch;
 }>();
 
-function goToLocation(branch: IBranch) {
-  router.push({
-    name: "branches-location-id",
-    params: { id: branch.id },
-  });
+const emit = defineEmits(["show-location"]);
+function goToLocation(branch: Branch) {
+  emit("show-location", branch);
 }
 </script>
 
 <template>
-  <n-collapse-item
-    v-for="(branch, idx) in branches"
-    :key="idx"
-    :name="String(idx + 1)"
-    class="p-4 rounded-xl"
-  >
+  <n-collapse-item class="p-4 rounded-xl">
     <template #arrow><BranchIcon class="w-7 h-7" /></template>
     <template #header-extra>
       <span
@@ -143,9 +135,14 @@ function goToLocation(branch: IBranch) {
           >
             Contact
           </h3>
-          <p class="text-xs text-gray sm:text-sm md:text-base">
+          <a
+            :href="`https://mail.google.com/mail/?view=cm&fs=1&to=${branch.details.contact}`"
+            class="text-xs sm:text-sm md:text-base text-gray hover:underline break-all cursor-pointer"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {{ branch.details.contact }}
-          </p>
+          </a>
         </div>
       </div>
 

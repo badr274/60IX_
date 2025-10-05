@@ -3,11 +3,11 @@ import QrCode from "./icons/QrCode.vue";
 import CopyIcon from "./icons/CopyIcon.vue";
 import RightArrowIcon from "./icons/RightArrowIcon.vue";
 import LocationIcon from "./icons/LocationIcon.vue";
-import type { IClaimData } from "~/interfaces";
+import type { Claim } from "~/interfaces";
 import { useCopyService } from "~/composable/useCopyService";
 
 defineProps<{
-  claim: IClaimData;
+  claim: Claim;
 }>();
 
 const calcPriceAfterDiscount = (price: number, discount: number) => {
@@ -26,6 +26,7 @@ const statusClasses: Record<string, string> = {
 
 <template>
   <div
+    v-if="claim"
     class="flex flex-col p-3 space-y-3 bg-white light-shadow sm:p-4 rounded-xl claim-card"
   >
     <header class="flex items-center justify-between">
@@ -42,7 +43,7 @@ const statusClasses: Record<string, string> = {
           statusClasses[claim.status] || '',
         ]"
       >
-        {{ claim.status }}
+        {{ claim?.status }}
       </div>
     </header>
 

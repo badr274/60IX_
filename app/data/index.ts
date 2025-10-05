@@ -1,8 +1,8 @@
-import type { IBranch, IClaimData } from "~/interfaces";
+import type { Branch, Claim } from "~/interfaces";
 
 export const claimsStatus: string[] = ["All", "New", "Used", "Canceled"];
 
-export const claims: IClaimData[] = [
+export const claims: Claim[] = [
   {
     id: 1,
     location: "Pet Clinic",
@@ -53,7 +53,7 @@ export const claims: IClaimData[] = [
   },
 ];
 
-export const branches: IBranch[] = [
+export const branches: Branch[] = [
   {
     id: 1,
     name: "Saudi Arabia",
